@@ -1,0 +1,2 @@
+-Dsbt.supershell=false
+-Dsbt.log.noformat=true

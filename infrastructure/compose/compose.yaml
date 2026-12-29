@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: avrp
+      POSTGRES_USER: avrp_dev
+      POSTGRES_PASSWORD: ${AVRP_LOCAL_DB_PASSWORD:?Set AVRP_LOCAL_DB_PASSWORD for local development}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avrp_dev -d avrp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - avrp_pgdata:/var/lib/postgresql
+
+  migrate:
+    image: flyway/flyway:13.14.0-alpine
+    profiles: ["migration"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/avrp
+      FLYWAY_USER: avrp_dev
+      FLYWAY_PASSWORD: ${AVRP_LOCAL_DB_PASSWORD:?Set AVRP_LOCAL_DB_PASSWORD for local development}
+      FLYWAY_SCHEMAS: avrp
+      FLYWAY_DEFAULT_SCHEMA: avrp
+      FLYWAY_LOCATIONS: filesystem:/migrations
+      FLYWAY_VALIDATE_MIGRATION_NAMING: "true"
+    command: ["migrate"]
+    volumes:
+      - ../migrations:/migrations:ro
+
+volumes:
+  avrp_pgdata:

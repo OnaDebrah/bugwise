@@ -1,0 +1,28 @@
+# Build outputs
+**/target/
+**/.next/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.venv/
+**/dist/
+**/build/
+coverage/
+*.class
+*.py[cod]
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Benchmark output is generated and must not be checked in without review
+benchmark-results/

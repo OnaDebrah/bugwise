@@ -1,0 +1,36 @@
+[project]
+name = "avrp-intelligence"
+version = "0.1.0"
+description = "Bounded Python analysis service shell for AVRP"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "fastapi==0.170.1",
+  "pydantic==2.14.4",
+]
+
+[dependency-groups]
+dev = [
+  "httpx==0.29.0",
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
